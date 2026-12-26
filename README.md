@@ -38,3 +38,5 @@ reviewed. See its section "Contributions and use of AI".
 
 The paper is © 2026 Walter A. Kehowski and licensed under
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); see `LICENSE`.
+
+The scripts `verify42.py` and `tess.py` are licensed under the MIT License; see `LICENSE-CODE`.
