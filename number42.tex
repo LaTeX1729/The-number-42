@@ -1,0 +1,585 @@
+% !TeX program = lualatex
+% The Number 42.  Compile twice with LuaLaTeX; needs tessellation237.pdf alongside.
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.1in]{geometry}
+\usepackage{amsmath,amsthm}
+% New Computer Modern in "Book" weight: Computer Modern shapes, sturdier on screen.
+\usepackage[default]{fontsetup}
+\usepackage{microtype,graphicx,booktabs,array,enumitem}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf,skip=8pt}
+\usepackage[colorlinks,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue]{hyperref}
+\hypersetup{pdftitle={The Number 42: Spectral Bases, the (2,3,7) Triangle, and Hurwitz's Bound},
+  pdfauthor={Walter A. Kehowski; Claude (AI model, Anthropic)}}
+\usepackage[capitalise,noabbrev]{cleveref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Zn}[1]{\Z/#1}
+\newcommand{\SB}{\operatorname{SB}}
+\newcommand{\idx}{\operatorname{idx}}
+\newcommand{\PSL}{\operatorname{PSL}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\SO}{\operatorname{SO}}
+\newcommand{\chiorb}{\chi^{\mathrm{orb}}}
+\newcommand{\orb}[1]{S^2(#1)}
+\setlist{itemsep=2pt,topsep=4pt}
+
+\title{\bfseries The Number 42\\[4pt]
+\Large Spectral Bases, the $(2,3,7)$ Triangle, and Hurwitz's Bound}
+\author{Walter A. Kehowski, PhD, Retd \and
+Claude\thanks{Claude Opus 5.6, an AI model made by Anthropic. See the statement on contributions and the use of AI before the references.}}
+\date{December 26, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+The rings $\Zn{42}$ and $\Zn{84}$ have the same spectral basis, $\{21,28,36\}$, and they are the first
+two integers to share one. The same numbers govern the symmetry of Riemann surfaces: the $(2,3,7)$
+triangle has angle defect $\pi/42$, and Hurwitz's bound is $84(g-1)$. We show that this is not entirely
+an accident. The basis elements are $42(1-\tfrac12)$, $42(1-\tfrac13)$ and $42(1-\tfrac17)$, the terms
+of the Riemann--Hurwitz formula for the $(2,3,7)$ orbifold, and the spectral identity
+$21+28+36=2\cdot42+1$ says exactly that this orbifold has Euler characteristic $-1/42$. The spherical
+counterpart is $30$ with the triangle $(2,3,5)$. For any $n$ with at least three prime factors, the
+spectral coefficients are Seifert invariants of an integral homology $3$-sphere; $30$ and $42$ are
+precisely the cases in which that sphere is the unit tangent bundle of its base. We also
+say where the analogy stops.
+
+\medskip\noindent
+\textbf{AI disclaimer:} AI (Claude, Anthropic) was used substantially in the mathematics, computations and writing of this document; see the
+statement before the references.
+\end{abstract}
+
+\section{Introduction}
+
+This note answers a question of the first author, whose earlier work \cite{KehowskiPSN} introduced isospectral numbers and recorded
+$42,84$ as the first isospectral pair. He asked whether that fact has any connection with the $(2,3,7)$ triangle and Hurwitz's bound,
+where the same two numbers appear. The two facts are these.
+
+\begin{enumerate}[label=(\Alph*)]
+\item \emph{Arithmetic.} The spectral basis of $\Zn{42}$ is $\{21,28,36\}$, and so is that of $\Zn{84}$.
+No smaller integer shares its spectral basis with another.
+\item \emph{Geometry.} The hyperbolic triangle with angles $\pi/2,\pi/3,\pi/7$ has area $\pi/42$, the
+least possible for a triangle that tiles the hyperbolic plane by reflections. Consequently a compact
+Riemann surface of genus $g\ge2$ has at most $84(g-1)$ automorphisms.
+\end{enumerate}
+
+Is the appearance of $42$ and $84$ in both a coincidence? The question turns out to be a good one: the answer has an exact part and a
+coincidental part. The exact part is that a single equation,
+\begin{equation}\label{eq:egypt}
+  \frac12+\frac13+\frac17+\frac1{42}=1,
+\end{equation}
+drives both facts. \Cref{sec:spectral,sec:hurwitz} give the background on each side,
+\cref{sec:bridge} identifies the two, \cref{sec:seifert} explains the identification through
+three-dimensional topology, and \cref{sec:pair} treats the pair $42,84$ and says which part of the
+story is accidental.
+
+\section{Spectral bases}\label{sec:spectral}
+
+Let $n=q_1q_2\cdots q_r$ with $r\ge2$, where the $q_i=p_i^{e_i}$ are powers of distinct primes. Put
+\[
+  h_i=\frac n{q_i},\qquad a_i\equiv h_i^{-1}\!\!\pmod{q_i},\quad 1\le a_i<q_i,\qquad s_i=a_ih_i .
+\]
+The $s_i$ are the \emph{spectral basis} $\SB(n)$ and the $a_i$ are the \emph{spectral coefficients}
+\cite{Sobczyk,KehowskiPSN}. By construction $s_i\equiv1\pmod{q_i}$ and $s_i\equiv0\pmod{q_j}$ for
+$j\ne i$, so modulo $n$ the $s_i$ are orthogonal idempotents with sum $1$. They realize the Chinese
+remainder isomorphism $\Zn n\cong\bigoplus_i\Zn{q_i}$ inside $\Zn n$.
+
+Taken as integers with $0<s_i<n$, their sum is $1$ more than a multiple of $n$:
+\begin{equation}\label{eq:index}
+  s_1+\cdots+s_r=\kappa n+1,\qquad \kappa=\idx(n).
+\end{equation}
+The integer $\kappa$ is the \emph{index} of $n$, and the left side is the \emph{spectral sum}.
+Dividing by $n$ gives the form we shall use most:
+\begin{equation}\label{eq:indexfrac}
+  \sum_{i=1}^r\frac{a_i}{q_i}=\kappa+\frac1n .
+\end{equation}
+
+\begin{lemma}\label{lem:kappa}
+$1\le\idx(n)\le r-1$.
+\end{lemma}
+\begin{proof}
+Since $r\ge2$ and every $s_i\ge1$, the spectral sum exceeds $1$, so $\kappa\ge1$. Since $s_i\le n-1$, we have
+$\kappa n+1\le r(n-1)<rn$, so $\kappa<r$.
+\end{proof}
+
+\begin{definition}[\cite{KehowskiPSN}]
+Integers $n\neq N$ are \emph{isospectral} if $\SB(n)=\SB(N)$ as sets of integers.
+\end{definition}
+
+\begin{remark}
+In hyperbolic geometry \emph{isospectral} usually means having the same Laplace spectrum. That
+meaning is not used here.
+\end{remark}
+
+\begin{example}\label{ex:42}
+For $n=42$ we have $h=(21,14,6)$ and $a=(1,2,6)$, so $\SB(42)=\{21,28,36\}$, with sum
+$85=2\cdot42+1$ and index $2$. For $n=84=4\cdot3\cdot7$ we have $h=(21,28,12)$ and $a=(1,1,3)$, giving
+the same basis, with $85=1\cdot84+1$ and index $1$.
+\end{example}
+
+\subsection*{The two extreme cases}
+
+For squarefree $n$ the coefficients $a_i\equiv\pm1$ lead to two well-studied families.
+
+\begin{proposition}\label{prop:extreme}
+Let $n=p_1\cdots p_r$ be squarefree with $r\ge2$, and let $\varepsilon\in\{1,-1\}$. Then
+\[
+  a_i\equiv\varepsilon\!\!\pmod{p_i}\ \text{for all }i
+  \quad\Longleftrightarrow\quad
+  \sum_{i=1}^r\frac1{p_i}-\frac{\varepsilon}{n}=c\ \text{ is an integer.}
+\]
+When this holds:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item if $\varepsilon=1$, then $s_i=n/p_i$ and $\idx(n)=c$;
+\item if $\varepsilon=-1$, then $s_i=n-n/p_i=n\bigl(1-\tfrac1{p_i}\bigr)$ and $\idx(n)=r-c$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+The right side says that $n$ divides $\sum_jn/p_j-\varepsilon$. As $n$ is squarefree this can be tested at
+each $p_i$, where every term with $j\ne i$ vanishes; the condition becomes
+$h_i=n/p_i\equiv\varepsilon\pmod{p_i}$, which is equivalent to $a_i\equiv\varepsilon$. For (i), $a_i=1$ and
+$\sum n/p_i=cn+1$. For (ii), $a_i=p_i-1$, so $s_i=n-n/p_i$, and the sum is $rn-(cn-1)=(r-c)n+1$.
+\end{proof}
+
+With $\varepsilon=1$ and $n$ composite these are the \emph{Giuga numbers} $30$, $858$, $1722$,
+$66198,\dots$ \cite{Giuga,BBBG}, the squarefree \emph{hypoisotropic} numbers of \cite{KehowskiPSN}.
+With $\varepsilon=-1$ and $c=1$ they are the \emph{primary pseudoperfect numbers}
+\begin{equation}\label{eq:ppn}
+  2,\ 6,\ 42,\ 1806,\ 47058,\ 2214502422,\ \dots
+\end{equation}
+of Butske, Jaje and Mayernik \cite{BJM,OEISppn}, who found by computer search exactly one with
+$r$ prime factors for each $r\le8$. Equation \eqref{eq:egypt} says that $42$ is the one with $r=3$.
+
+\section{The \texorpdfstring{$(2,3,7)$}{(2,3,7)} triangle and Hurwitz's bound}\label{sec:hurwitz}
+
+\subsection*{Triangle groups}
+A triangle with angles $\pi/p,\pi/q,\pi/r$ is spherical, Euclidean or hyperbolic according as
+$\frac1p+\frac1q+\frac1r$ is greater than, equal to, or less than $1$. In the hyperbolic case its area is
+$\pi\bigl(1-\frac1p-\frac1q-\frac1r\bigr)$, and its images under the group generated by reflections in its
+sides tile the plane \cite{Magnus}. The orientation-preserving subgroup of index $2$ is the
+\emph{triangle group}
+\[
+  \Delta(p,q,r)=\langle x,y,z\mid x^p=y^q=z^r=xyz=1\rangle ,
+\]
+whose quotient is a sphere with three cone points, the orbifold $\orb{p,q,r}$. For $(2,3,7)$ the triangle
+has area $\pi/42$ and the orbifold has area $\pi/21$ (\cref{fig:tess}).
+
+For a sphere with cone points of orders $m_1,\dots,m_k$ the orbifold Euler characteristic is
+\begin{equation}\label{eq:chiorb}
+  \chiorb\bigl(\orb{m_1,\dots,m_k}\bigr)=2-\sum_{i=1}^k\Bigl(1-\frac1{m_i}\Bigr).
+\end{equation}
+In particular $\chiorb(\orb{p,q,r})=\frac1p+\frac1q+\frac1r-1$, so that $\chiorb(\orb{2,3,7})=-\frac1{42}$.
+
+\subsection*{Hurwitz's bound}
+Let a finite group $G$ act faithfully by automorphisms on a compact Riemann surface $X$ of genus $g\ge2$, and let $X/G$
+have genus $h$ and branching orders $m_1,\dots,m_k$. The Riemann--Hurwitz formula is
+\begin{equation}\label{eq:RH}
+  2g-2=|G|\,R,\qquad R=2h-2+\sum_{i=1}^k\Bigl(1-\frac1{m_i}\Bigr).
+\end{equation}
+
+\begin{theorem}[Hurwitz \cite{Hurwitz}]\label{thm:hurwitz}
+If $g\ge2$ then $R\ge\frac1{42}$, with equality only for $h=0$ and orders $(2,3,7)$. Hence
+$|\Aut X|\le84(g-1)$.
+\end{theorem}
+\begin{proof}
+Since $g\ge2$ we have $R>0$. If $h\ge2$ then $R\ge2$. If $h=1$ then $k\ge1$ and $R\ge\frac12$. Let $h=0$. If $k\ge5$
+then $R\ge\frac52-2=\frac12$. If $k=4$, the orders are not all $2$, so $R\ge\frac32+\frac23-2=\frac16$.
+If $k\le2$ then $R<0$, which is excluded. If $k=3$ then $R=1-\sum1/m_i$ with $m_1\le m_2\le m_3$, and positivity leaves these cases:
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+$(2,3,m)$, $m\ge7$: & $R=\frac16-\frac1m\ge\frac1{42}$; \\[3pt]
+$(2,4,m)$, $m\ge5$: & $R\ge\frac1{20}$; \qquad & $(2,\ge5,\ge5)$: \ $R\ge\frac1{10}$; \\[3pt]
+$(3,3,m)$, $m\ge4$: & $R\ge\frac1{12}$; & $(3,\ge4,\ge4)$: \ $R\ge\frac16$; \\[3pt]
+$(\ge4,\ge4,\ge4)$: & $R\ge\frac14$.
+\end{tabular}
+\end{center}
+The minimum $\frac1{42}$ occurs only at $(2,3,7)$. The group $\Aut X$ is finite, so we may take $G=\Aut X$,
+and $|G|=(2g-2)/R\le42(2g-2)=84(g-1)$.
+\end{proof}
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=.52\textwidth]{tessellation237.pdf}
+  \caption{The $(2,3,7)$ tessellation in the Poincar\'e disk. The orange triangle has angles
+  $\pi/2,\pi/3,\pi/7$ and area $\pi/42$. A blue triangle and a neighbouring white one together form a
+  fundamental domain for $\Delta(2,3,7)$, of area $\pi/21$.}
+  \label{fig:tess}
+\end{figure}
+
+The bound is attained first in genus $3$, by Klein's quartic $x^3y+y^3z+z^3x=0$, whose automorphism group
+$\PSL(2,7)$ has order $168=84\cdot2$ \cite{Klein}. Macbeath showed that it is attained for infinitely many
+genera \cite{Macbeath61}; see also \cite{Macbeath98}.
+
+\begin{remark}[Why $42$ is extremal]
+Equation \eqref{eq:egypt} also arises from the greedy expansion of $1$ into unit fractions, which gives
+$\frac12+\frac13+\frac17+\frac1{43}+\cdots$, with denominators $2,3,7,43,1807,\dots$ (Sylvester's sequence \cite{Sylvester}).
+Curtiss proved that the greedy choice is the closest that $k$ unit fractions can come to $1$ from below
+\cite{Curtiss}. For $k=3$ this gives $1-\frac1a-\frac1b-\frac1c\ge\frac1{42}$ whenever the left side is positive,
+which is the hard case of \cref{thm:hurwitz}.
+
+The same equation appears in elementary geometry. Regular polygons with $a$, $b$ and $c$ sides fit together exactly around a point when
+$\frac1a+\frac1b+\frac1c=\frac12$, and subtracting $\frac12$ from both sides of \eqref{eq:egypt} gives the solution $(3,7,42)$. The $42$-gon is
+the largest regular polygon that can meet others in this way, one of many properties of $42$ collected in \cite{Wiki42}.
+\end{remark}
+
+\section{The two sides are one identity}\label{sec:bridge}
+
+\begin{theorem}\label{thm:bridge}
+The spectral basis of $\Zn{42}$ consists of the Riemann--Hurwitz terms of $\orb{2,3,7}$ scaled by $42$:
+\[
+  21=42\Bigl(1-\frac12\Bigr),\qquad 28=42\Bigl(1-\frac13\Bigr),\qquad 36=42\Bigl(1-\frac17\Bigr).
+\]
+The spectral identity $21+28+36=2\cdot42+1$ is equivalent to $\chiorb(\orb{2,3,7})=-\frac1{42}$, and so to the value
+$R=\frac1{42}$ that yields Hurwitz's bound.
+\end{theorem}
+\begin{proof}
+By \eqref{eq:egypt} and \cref{prop:extreme} with $\varepsilon=-1$, $c=1$, we get $s_i=42(1-1/p_i)$ and $\idx(42)=3-1=2$.
+Dividing the spectral identity by $42$ gives
+\[
+  \Bigl(1-\frac12\Bigr)+\Bigl(1-\frac13\Bigr)+\Bigl(1-\frac17\Bigr)-2=\frac1{42},
+\]
+whose left side is $R=-\chiorb(\orb{2,3,7})$.
+\end{proof}
+
+Here the index $2$ occupies the place of the Euler characteristic of the underlying sphere, and
+the ``$+1$'' in the spectral sum, which expresses that the idempotents add up to the identity, becomes the
+angle defect of the triangle. The number $84$ appears too:
+\begin{equation}\label{eq:84}
+  \frac{|G|}{g-1}=\frac{2}{R}=2\cdot42=84=(21+28+36)-1 .
+\end{equation}
+
+\subsection*{The spherical twin}
+Taking $\varepsilon=+1$ instead gives the smallest Giuga number, $30=2\cdot3\cdot5$. Its basis is
+$\{15,10,6\}$, with sum $31=30+1$, and dividing by $30$ gives
+\[
+  \frac12+\frac13+\frac15-1=\frac1{30}=\chiorb(\orb{2,3,5}).
+\]
+The $(2,3,5)$ triangle is spherical, and its rotation group is the icosahedral group, of order
+$2/\chiorb=60$. \Cref{tab:twins} sets the two side by side.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}lll@{}}
+\toprule
+ & $n=30$ & $n=42$\\
+\midrule
+Spectral basis & $\{15,10,6\}$ & $\{21,28,36\}$\\
+Coefficients & $a_i\equiv+1$ & $a_i\equiv-1$\\
+Basis elements & $n/p_i$ & $n(1-1/p_i)$\\
+Index & $1$ & $2$\\
+Family & Giuga & primary pseudoperfect\\
+Triangle & $(2,3,5)$, spherical & $(2,3,7)$, hyperbolic\\
+$\chiorb$ & $+1/30$ & $-1/42$\\
+Group order & $2\cdot30=60$ & $2\cdot42\,(g-1)=84(g-1)$\\
+Example & $A_5$ & $\PSL(2,7)$, $g=3$\\
+\bottomrule
+\end{tabular}
+\caption{The twins $30$ and $42$.}\label{tab:twins}
+\end{table}
+
+These two cases are the only ones.
+
+\begin{lemma}\label{lem:triples}
+Let $2\le a<b<c$ be pairwise coprime integers with $\bigl|\frac1a+\frac1b+\frac1c-1\bigr|=\frac1{abc}$. Then $(a,b,c)$ is
+$(2,3,5)$ or $(2,3,7)$.
+\end{lemma}
+\begin{proof}
+If $a\ge3$ the sum is at most $\frac13+\frac14+\frac15=\frac{47}{60}$, so it differs from $1$ by at least $\frac{13}{60}>\frac1{abc}$.
+If $a=2$ and $b\ge5$ ($b$ is odd), the sum is at most $\frac12+\frac15+\frac17=\frac{59}{70}$, and it differs from $1$ by at
+least $\frac{11}{70}>\frac1{abc}$. So $a=2$, $b=3$, and
+$\bigl|\frac1c-\frac16\bigr|=\frac{|6-c|}{6c}=\frac1{6c}$ gives $c=5$ or $c=7$.
+\end{proof}
+
+\begin{theorem}\label{thm:unique}
+Let $n=q_1q_2q_3$ have exactly three distinct prime factors, with prime power parts $q_i$.
+If $a_i=1$ for all $i$, then $n=30$. If $a_i=q_i-1$ for all $i$, then $n=42$.
+\end{theorem}
+\begin{proof}
+By \eqref{eq:indexfrac}, the first hypothesis gives $\sum1/q_i=\kappa+\frac1n$ and the second gives
+$\sum1/q_i=(3-\kappa)-\frac1n$. In both cases $\sum1/q_i=c+\varepsilon/n$ with $c$ an integer. Now
+$\frac1n<\sum1/q_i\le\frac12+\frac13+\frac15=\frac{31}{30}$, which forces $c=1$. \Cref{lem:triples} gives
+$\{q_i\}=\{2,3,5\}$ or $\{2,3,7\}$, and the sign of $\varepsilon$ separates them.
+\end{proof}
+
+No assumption that $n$ is squarefree was needed: with three prime factors it is a consequence. Whether $a_i=1$ for all $i$
+forces $n$ to be squarefree for every $r$, a question also raised by the first author, is not addressed here.
+
+\section{Why it happens: homology spheres}\label{sec:seifert}
+
+\Cref{thm:bridge} compares a sum of idempotents with an Euler characteristic. Seifert fibred
+$3$-manifolds provide a setting that contains both. (For background see \cite{NeumannRaymond,Scott,Saveliev}.)
+
+A Seifert manifold over the sphere with $r$ exceptional fibres is described by a list
+\[
+  \bigl(b;(\alpha_1,\beta_1),\dots,(\alpha_r,\beta_r)\bigr),\qquad \gcd(\alpha_i,\beta_i)=1 .
+\]
+It carries two
+rational invariants: the Euler characteristic $\chiorb$ of its base $\orb{\alpha_1,\dots,\alpha_r}$, which does not see
+the $\beta_i$, and the Euler number
+\[
+  e=-\Bigl(b+\sum_{i=1}^r\frac{\beta_i}{\alpha_i}\Bigr).
+\]
+If $e\neq0$ then $|H_1(M;\Z)|=\alpha_1\cdots\alpha_r\,|e|$. So $M$ is an integral homology sphere
+exactly when $|e|=1/(\alpha_1\cdots\alpha_r)$; this requires the $\alpha_i$ to be pairwise coprime, and then $M$ is
+determined by them up to orientation. It is written $\Sigma(\alpha_1,\dots,\alpha_r)$. For $r=3$ it is the Brieskorn sphere, the
+link of the singularity $x^{\alpha_1}+y^{\alpha_2}+z^{\alpha_3}=0$ \cite{Milnor}.
+
+\begin{proposition}\label{prop:seifert}
+Let $n=q_1\cdots q_r$ with $r\ge3$, spectral coefficients $a_i$ and index $\kappa$. The Seifert manifold with invariants
+$\bigl(-\kappa;(q_1,a_1),\dots,(q_r,a_r)\bigr)$ has Euler number $e=-\frac1n$. It is therefore the integral homology sphere
+$\Sigma(q_1,\dots,q_r)$, up to orientation.
+\end{proposition}
+\begin{proof}
+Equation \eqref{eq:indexfrac} reads $-\kappa+\sum a_i/q_i=\frac1n$. Also $\gcd(a_i,q_i)=1$, because $a_i$ is a unit modulo $q_i$.
+\end{proof}
+
+So the spectral identity \eqref{eq:index} \emph{always} has a topological meaning: ``the idempotents sum to $1$'' becomes
+``the first homology is trivial''. In general, though, it concerns the Euler number $e$ of the fibration and not
+the Euler characteristic $\chiorb$ of the base. The two invariants are linked for one special manifold over each base, the
+\emph{unit tangent bundle} $T^1\orb{\alpha_1,\dots,\alpha_r}$, for which $|e|=|\chiorb|$ and, with a suitable orientation,
+$\beta_i\equiv1\pmod{\alpha_i}$ for every $i$ \cite{Scott}. Reversing orientation replaces $\beta_i$ by $-\beta_i$. So
+if the homology sphere of \cref{prop:seifert} is a unit tangent bundle, then $a_i\equiv\pm1$ with one sign for all $i$. This is the
+condition of \cref{prop:extreme}. For $r=3$ it is also sufficient, by \cref{thm:unique} and the next theorem, but not for larger $r$:
+$1806$ has all $a_i\equiv-1$ and is not such a case. What happens there is the subject of \cref{prop:twist}.
+
+\begin{theorem}\label{thm:tangent}
+Let $q_1,\dots,q_r$ with $r\ge3$ be powers of distinct primes, and let $n=q_1\cdots q_r$. The unit tangent bundle of
+$\orb{q_1,\dots,q_r}$ is an integral homology sphere if and only if $n=30$ or $n=42$.
+\end{theorem}
+\begin{proof}
+The condition is $|\chiorb|=\frac1n$, that is, $\bigl|\sum1/q_i-(r-2)\bigr|=\frac1n$. For $r=3$ this is \cref{lem:triples}. For
+$r\ge4$ we have
+\[
+  \sum_{i=1}^r\frac1{q_i}\le\frac12+\frac13+\frac14+\frac15+\frac{r-4}{5}<1.29+\frac{r-4}5<(r-2)-\frac1n ,
+\]
+so the condition fails.
+\end{proof}
+
+The two manifolds are well known:
+\begin{itemize}
+\item $T^1\orb{2,3,5}=\SO(3)/A_5$ is the \emph{Poincar\'e homology sphere} $\Sigma(2,3,5)$, the quotient of $S^3$ by the
+binary icosahedral group of order $120$.
+\item $T^1\orb{2,3,7}=\Delta(2,3,7)\backslash\PSL(2,\mathbb R)$ is the Brieskorn sphere $\Sigma(2,3,7)$, whose geometry is that of
+$\widetilde{\mathrm{SL}}(2,\mathbb R)$ \cite{Milnor}.
+\end{itemize}
+
+This is the structural reason behind \cref{thm:bridge}. For $\Zn{42}$ the spectral basis computes $|e|=\frac1{42}$, Hurwitz's bound
+depends on $|\chiorb|=\frac1{42}$, and the two agree because $\Sigma(2,3,7)$ is the unit tangent bundle of $\orb{2,3,7}$.
+
+\begin{example}
+Consider $n=70=2\cdot5\cdot7$. Here $h=(35,14,10)$ and $a=(1,4,5)$, so $\SB(70)=\{35,56,50\}$ has sum $141=2\cdot70+1$, and
+$|e|=\frac1{70}$. But $\chiorb(\orb{2,5,7})=\frac{59}{70}-1=-\frac{11}{70}$. The spectral basis still describes the
+homology sphere $\Sigma(2,5,7)$, but it no longer describes the triangle.
+\end{example}
+
+\subsection*{Beyond three primes: the twist}
+
+For more than three primes the equality $|e|=|\chiorb|$ fails, but a controlled relation remains. It is best stated with line bundles.
+Let $B=\orb{q_1,\dots,q_r}$ with $n=q_1\cdots q_r$ as above. A complex orbifold line bundle $L$ on $B$ is determined up to isomorphism by an integer
+$b$ and isotropy weights $0\le\beta_i<q_i$, its \emph{Seifert data} $(b;\beta_1,\dots,\beta_r)$, and its degree is $\deg L=b+\sum\beta_i/q_i$
+\cite{FurutaSteer}. Write $\mathcal O(k)$ for the bundle of degree $k$ pulled back from the underlying sphere, with data
+$(k;0,\dots,0)$, and $K$ for the canonical bundle, with data $(-2;q_1-1,\dots,q_r-1)$ and degree $-\chiorb(B)$. The unit circle bundle of $K$ is, up to
+orientation, $T^1B$.
+
+\begin{lemma}\label{lem:pic}
+The bundle $L_0$ with data $(-\kappa;a_1,\dots,a_r)$ given by the spectral coefficients and index of $n$ has degree $\frac1n$ and generates the
+group of orbifold line bundles on $B$, which is infinite cyclic. Its unit circle bundle is $\Sigma(q_1,\dots,q_r)$, up to orientation.
+\end{lemma}
+\begin{proof}
+The degree is \eqref{eq:indexfrac}. The degree homomorphism takes values in $\frac1n\Z$, so $L_0$ shows that it maps onto $\frac1n\Z$. It is also
+injective: if $b+\sum\beta_i/q_i=0$, multiply by $n$ and reduce modulo $q_i$ to get $h_i\beta_i\equiv0$, so $\beta_i=0$ for every $i$, and then $b=0$. The last
+statement is \cref{prop:seifert}.
+\end{proof}
+
+\begin{proposition}\label{prop:twist}
+With the notation above:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $K\cong L_0\otimes\mathcal O(k)$ for some integer $k$ if and only if $a_i=q_i-1$ for all $i$, and then $k=\kappa-2$.
+\item $K^{-1}\cong L_0\otimes\mathcal O(k)$ for some integer $k$ if and only if $a_i=1$ for all $i$, and then $k=\kappa+2-r$.
+\end{enumerate}
+In particular, if $n$ is a primary pseudoperfect number with $r\ge3$ prime factors, then
+\begin{equation}\label{eq:twist}
+  K\cong L_0\otimes\mathcal O(r-3),\qquad -n\,\chiorb(B)=(r-3)n+1 .
+\end{equation}
+\end{proposition}
+\begin{proof}
+Tensoring with $\mathcal O(k)$ adds $k$ to $b$ and leaves the weights unchanged. For (i), compare the data $(-2;q_i-1)$ of $K$ with $(k-\kappa;a_i)$. For
+(ii), the data of $K^{-1}$ are $(2-r;1,\dots,1)$, since $\frac1{q_i}=1-\frac{q_i-1}{q_i}$. For a primary pseudoperfect number, \cref{prop:extreme} gives $a_i=p_i-1$ and
+$\kappa=r-1$, so $k=r-3$. Taking degrees in $K\cong L_0\otimes\mathcal O(r-3)$ gives $-\chiorb(B)=\frac1n+(r-3)$.
+\end{proof}
+
+So for primary pseudoperfect numbers the canonical bundle is the spectral bundle $L_0$ twisted $r-3$ times. The twist is $0$ for $42$, and this recovers
+$\Sigma(2,3,7)=T^1\orb{2,3,7}$. It is $1$ for $1806$ and $2$ for $47058$. On the other side, $K^{-1}\cong L_0$ for $30$, while for the next Giuga number, $858=2\cdot3\cdot11\cdot13$,
+the twist is $-1$.
+
+\section{The pair 42, 84}\label{sec:pair}
+
+\begin{theorem}\label{thm:first}
+The least integer that is isospectral to another is $42$, and its only isospectral partner is $84$.
+\end{theorem}
+\begin{proof}
+Suppose $\SB(n)=\SB(N)$ with $n<N$, and let $S$ be the common spectral sum. Then $S-1=\idx(n)\,n=\idx(N)\,N$, so
+$\idx(n)>\idx(N)\ge1$. By \cref{lem:kappa}, $n$ has $r\ge\idx(n)+1\ge3$ distinct prime factors. The only such integers up
+to $42$ are $30$ and $42$. Since $\idx(30)=1$, the number $30$ is excluded. For $n=42$ we need $\idx(N)=1$, so $N=84$, and
+\cref{ex:42} shows that $\SB(84)=\SB(42)$.
+\end{proof}
+
+The pair is listed as the first isospectral pair in the tables of \cite{KehowskiPSN}. By \eqref{eq:84}, its larger member is
+$\idx(42)\cdot42=S-1$, which is also Hurwitz's constant.
+
+\subsection*{Which part is a coincidence?}
+
+\begin{enumerate}
+\item \emph{The factor $2$.} In \eqref{eq:84}, the spectral $2$ is an index, equal to $r-1$ for a primary pseudoperfect
+number with $r$ prime factors. The geometric $2$ comes from the Euler characteristic $2-2g$. They match because a triangle has three
+corners and $3-1=2$. For the next case, $1806=2\cdot3\cdot7\cdot43$, the index is $3$, and $|e|$ and
+$|\chiorb|$ no longer agree. They differ by the twist $r-3=1$ of \cref{prop:twist}.
+
+\item \emph{The lift from $n$ to $2n$.} An index of $2$ makes $84$ the only candidate partner of $42$, but does not guarantee
+that it works. That needs a separate congruence, given next.
+\end{enumerate}
+
+\begin{proposition}\label{prop:lift}
+Let $n$ be an even primary pseudoperfect number with at least two prime factors. Then $\SB(2n)=\SB(n)$ if and only if
+$n\equiv2\pmod8$.
+\end{proposition}
+\begin{proof}
+Write $n=2m$ with $m$ odd and squarefree. By \cref{prop:extreme}, $\SB(n)$ consists of $n/2=m$ and the numbers $(p-1)n/p$ for the
+odd primes $p\mid n$. All are less than $2n$ and satisfy the required congruences modulo the odd primes, so they form $\SB(2n)$ if and
+only if $m\equiv1\pmod4$ and $(p-1)n/p\equiv0\pmod4$ for each odd $p$. The second condition always holds, since $p-1$ and $n/p$ are even.
+The first says $n\equiv2\pmod8$.
+\end{proof}
+
+\begin{corollary}\label{cor:parity}
+Let $n$ be as in \cref{prop:lift}, and let $t$ be the number of primes $p\mid n$ with $p\equiv3\pmod4$. Then $\SB(2n)=\SB(n)$ if and only if $t$ is
+even. If $t\ge1$, then $\SB(4n)\ne\SB(n)$.
+\end{corollary}
+\begin{proof}
+The product $m$ of the odd primes dividing $n$ satisfies $m\equiv(-1)^t\pmod4$. If $p\equiv3\pmod4$ divides $n$, then $p-1$ and $n/p$ are each twice an odd number, so
+$(p-1)n/p$ is not divisible by $8$, as membership in $\SB(4n)$ would require.
+\end{proof}
+
+\Cref{tab:ppn} applies this to the known primary pseudoperfect numbers with $2\le r\le8$. So $42$ is not alone: $47058$ and $94116$ also
+share a basis, $\{23529,31372,42780,45012,45540\}$.
+
+\begin{example}[The pair $47058,94116$]\label{ex:47058}
+Here $n=2\cdot3\cdot11\cdot23\cdot31$. All four odd primes are $\equiv3\pmod4$, so $t=4$ and the basis lifts to $2n$. It lifts no further. The spectral sum satisfies
+$S-1=4n$, so the index is $4$ for $n$ and $2$ for $2n$, and the index leaves room for $4n=188232$; but $31372=4\cdot7843$ is not divisible by $8$. By contrast,
+$84$ already equals $S-1$, so the chain $42,84$ is as long as the index allows. On the geometric side the twist is $2$, and \eqref{eq:twist} reads
+$-n\,\chiorb=2n+1=94117$. This is one more than the partner $2n$, but only because $r-3=2$.
+\end{example}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}crccc@{}}
+\toprule
+$r$ & \multicolumn{1}{c}{$n$} & $\idx(n)$ & $n\bmod8$ & $\SB(2n)=\SB(n)$?\\
+\midrule
+2 & 6 & 1 & 6 & no\\
+3 & 42 & 2 & 2 & \textbf{yes}\\
+4 & 1806 & 3 & 6 & no\\
+5 & 47058 & 4 & 2 & \textbf{yes}\\
+6 & 2214502422 & 5 & 6 & no\\
+7 & 52495396602 & 6 & 2 & \textbf{yes}\\
+8 & 8490421583559688410706771261086 & 7 & 6 & no\\
+\bottomrule
+\end{tabular}
+\caption{Primary pseudoperfect numbers and the lift to $2n$. The alternation agrees with the pattern
+$n\equiv42+36(r-3)\pmod{288}$ observed for these values by Sondow and MacMillan \cite{SondowMacMillan}.}\label{tab:ppn}
+\end{table}
+
+\begin{remark}[Most isospectral pairs have no triangle]
+After $42,84$ the next pairs are $(114,228)$, $(140,280)$, $(170,340)$ and $(186,372)$. A computer search over $n\le100000$ found
+$2407$ sets of two or more isospectral integers in that range. In only two of them, $\{42,84\}$ and $\{47058,94116\}$, does the least
+member have all $a_i=q_i-1$. Being isospectral is thus an arithmetic matter, and $42$ comes first for the arithmetic reasons in
+\cref{thm:first}. What is special about $42$ is that its basis is also the $(2,3,7)$ triangle, written in integers.
+\end{remark}
+
+\section{Summary}
+
+\begin{itemize}
+\item \textbf{Exact.} $\SB(42)=\{42(1-\frac1p):p=2,3,7\}$, and the spectral sum $2\cdot42+1$ is equivalent to
+$\chiorb(\orb{2,3,7})=-\frac1{42}$, the extremal value in Hurwitz's theorem.
+\item \textbf{Structural.} Spectral coefficients are Seifert invariants of homology spheres. They describe the base orbifold as well only
+when the sphere is a unit tangent bundle, which happens for $30$ and $42$ alone. For primary pseudoperfect numbers with $r$ prime factors the
+discrepancy is a twist by $r-3$.
+\item \textbf{Coincidental.} That $84$ is both Hurwitz's constant and the partner of $42$ depends on $3-1=2$ and on
+$42\equiv2\pmod8$.
+\end{itemize}
+
+\noindent
+Readers who already knew that $42$ is the answer \cite{Adams} may be pleased to have one of the questions.
+
+\section*{Contributions and use of AI}
+\addcontentsline{toc}{section}{Contributions and use of AI}
+
+\textbf{Walter A. Kehowski} posed the question that motivated this note: whether the isospectral pair $42,84$ is connected with the
+$(2,3,7)$ triangle and Hurwitz's bound. The arithmetic framework is also his. The notions of index, isospectral number and
+hypoisotropic number, and the observation that $42,84$ is the first isospectral pair, come from his earlier work \cite{KehowskiPSN}. His further question about
+the pair $47058,94116$ led to \cref{prop:twist,cor:parity}.
+
+\textbf{Claude} (Claude Opus 5.6, Anthropic), working in conversation with him, found the identity of \cref{thm:bridge} and the
+interpretation through Seifert manifolds in \cref{sec:seifert}, wrote the proofs, wrote and ran the Python programs behind the computer
+search, \cref{tab:ppn} and \cref{fig:tess}, searched the literature, and drafted the text.
+
+\textbf{Disclaimer.} Much of the mathematics and most of the text of this note were generated by an AI system. Such systems can make errors that look
+convincing, in proofs and in citations as well as in prose. The note has not been peer reviewed. The standard facts about
+Seifert manifolds and orbifold line bundles in \cref{sec:seifert} are quoted from the literature and not proved here. An AI system cannot be held accountable for published work, so
+responsibility for the content rests with the human author. Naming Claude as an author records its contribution and does not imply
+endorsement by Anthropic.
+
+\textbf{Licence.} \textcopyright\ 2026 Walter A. Kehowski. This work is licensed under the Creative Commons Attribution 4.0 International
+licence (\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}).
+
+\begin{thebibliography}{99}\small\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\bibitem{Adams} D.~Adams, \emph{The Hitchhiker's Guide to the Galaxy}, Pan Books, London, 1979.
+\bibitem{BBBG} D.~Borwein, J.~M.~Borwein, P.~B.~Borwein and R.~Girgensohn, Giuga's conjecture on primality,
+  \emph{Amer. Math. Monthly} \textbf{103} (1996), no.~1, 40--50. \href{https://doi.org/10.2307/2975213}{doi:10.2307/2975213}.
+\bibitem{BJM} W.~Butske, L.~M.~Jaje and D.~R.~Mayernik, On the equation $\sum_{p\mid N}\frac1p+\frac1N=1$, pseudoperfect numbers, and
+  perfectly weighted graphs, \emph{Math. Comp.} \textbf{69} (2000), no.~229, 407--420.
+\bibitem{Curtiss} D.~R.~Curtiss, On Kellogg's Diophantine problem, \emph{Amer. Math. Monthly} \textbf{29} (1922), 380--387.
+\bibitem{FurutaSteer} M.~Furuta and B.~Steer, Seifert fibred homology $3$-spheres and the Yang--Mills equations on Riemann surfaces with marked points,
+  \emph{Adv. Math.} \textbf{96} (1992), 38--102.
+\bibitem{Giuga} G.~Giuga, Su una presumibile propriet\`a caratteristica dei numeri primi, \emph{Ist. Lombardo Sci. Lett. Rend. Cl. Sci.
+  Mat. Nat.} (3) \textbf{14(83)} (1950), 511--528.
+\bibitem{Hurwitz} A.~Hurwitz, Ueber algebraische Gebilde mit eindeutigen Transformationen in sich, \emph{Math. Ann.} \textbf{41} (1893),
+  403--442. \href{https://doi.org/10.1007/BF01443420}{doi:10.1007/BF01443420}.
+\bibitem{KehowskiPSN} W.~A.~Kehowski, Power-spectral numbers, \href{https://vixra.org/abs/2409.0031}{viXra:2409.0031}, 2024.
+\bibitem{Klein} F.~Klein, Ueber die Transformation siebenter Ordnung der elliptischen Functionen, \emph{Math. Ann.} \textbf{14} (1879),
+  428--471.
+\bibitem{Macbeath61} A.~M.~Macbeath, On a theorem of Hurwitz, \emph{Proc. Glasgow Math. Assoc.} \textbf{5} (1961), 90--96.
+\bibitem{Macbeath98} A.~M.~Macbeath, Hurwitz groups and surfaces, in \emph{The Eightfold Way}, MSRI Publ. \textbf{35}, Cambridge Univ.
+  Press, 1998, 103--113.
+\bibitem{Magnus} W.~Magnus, \emph{Noneuclidean Tesselations and Their Groups}, Academic Press, New York, 1974.
+\bibitem{Milnor} J.~Milnor, On the $3$-dimensional Brieskorn manifolds $M(p,q,r)$, in \emph{Knots, Groups, and 3-Manifolds (Papers
+  Dedicated to the Memory of R.~H.~Fox)}, Ann. of Math. Studies \textbf{84}, Princeton Univ. Press, 1975, 175--225.
+\bibitem{NeumannRaymond} W.~D.~Neumann and F.~Raymond, Seifert manifolds, plumbing, $\mu$-invariant and orientation reversing maps, in
+  \emph{Algebraic and Geometric Topology}, Lecture Notes in Math. \textbf{664}, Springer, Berlin, 1978, 163--196.
+\bibitem{OEISppn} OEIS Foundation Inc., \emph{The On-Line Encyclopedia of Integer Sequences}, sequences
+  \href{https://oeis.org/A054377}{A054377} (primary pseudoperfect numbers) and \href{https://oeis.org/A007850}{A007850} (Giuga numbers).
+\bibitem{Saveliev} N.~Saveliev, \emph{Invariants for Homology $3$-Spheres}, Encyclopaedia of Mathematical Sciences \textbf{140},
+  Springer, Berlin, 2002.
+\bibitem{Scott} P.~Scott, The geometries of $3$-manifolds, \emph{Bull. London Math. Soc.} \textbf{15} (1983), 401--487.
+\bibitem{Sobczyk} G.~Sobczyk, The missing spectral basis in algebra and number theory, \emph{Amer. Math. Monthly} \textbf{108} (2001),
+  336--346.
+\bibitem{SondowMacMillan} J.~Sondow and K.~MacMillan, Primary pseudoperfect numbers, arithmetic progressions, and the Erd\H{o}s--Moser
+  equation, \emph{Amer. Math. Monthly} \textbf{124} (2017), 232--240. \href{https://arxiv.org/abs/1812.06566}{arXiv:1812.06566}.
+\bibitem{Sylvester} J.~J.~Sylvester, On a point in the theory of vulgar fractions, \emph{Amer. J. Math.} \textbf{3} (1880), 332--335.
+\bibitem{Wiki42} Wikipedia contributors, 42 (number), \emph{Wikipedia, The Free Encyclopedia},
+  \url{https://en.wikipedia.org/wiki/42_(number)}, accessed December 2026.
+\end{thebibliography}
+\end{document}
