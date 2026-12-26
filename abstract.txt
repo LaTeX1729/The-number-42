@@ -1,0 +1,7 @@
+The Number 42: Spectral Bases, the (2,3,7) Triangle, and Hurwitz's Bound
+
+Authors: Walter A. Kehowski, Claude (AI model, Anthropic)
+
+The rings Z/42 and Z/84 have the same spectral basis, {21, 28, 36}, and they are the first two integers to share one. The same numbers govern the symmetry of Riemann surfaces: the (2,3,7) triangle has angle defect pi/42, and Hurwitz's bound is 84(g-1). We show that this is not entirely an accident. The basis elements are 42(1-1/2), 42(1-1/3) and 42(1-1/7), the terms of the Riemann-Hurwitz formula for the (2,3,7) orbifold, and the spectral identity 21+28+36 = 2*42+1 says exactly that this orbifold has Euler characteristic -1/42. The spherical counterpart is 30 with the triangle (2,3,5). For any n with at least three prime factors, the spectral coefficients are Seifert invariants of an integral homology 3-sphere; 30 and 42 are precisely the cases in which that sphere is the unit tangent bundle of its base. We also say where the analogy stops.
+
+AI disclaimer: AI (Claude, Anthropic) was used substantially in the mathematics, computations and writing of this document; see the statement before the references.
